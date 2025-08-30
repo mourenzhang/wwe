@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>游戏资源网盘</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .loader-center {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    }
+    .big-loader {
+      width: 60px;
+      height: 60px;
+      border: 7px solid #fff;
+      border-top: 7px solid #ff6f91;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 2rem;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .loader-text {
+      color: #ff6f91;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="loader-center" id="loaderPage">
+    <div class="big-loader"></div>
+    <div class="loader-text">正在加载资源，请稍候...</div>
+  </div>
+  <div id="mainContent" style="display:none;">
+    <div class="header">
+      <h1>🎮 游戏资源网盘</h1>
+      <p>这里可以放你的网盘资源介绍、下载链接等内容。</p>
+    </div>
+    <div class="card">
+      <div class="name">资源列表</div>
+      <div class="bio">此处可自定义你的游戏资源内容、网盘链接等。</div>
+    </div>
+  </div>
+  <script>
+    // 模拟加载动画2秒后显示内容
+    setTimeout(function() {
+      document.getElementById('loaderPage').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+    }, 2000);
+  </script>
+</body>
+</html>

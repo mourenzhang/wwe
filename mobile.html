@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>我的个人主页</title>
+    <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+    <div class="header">
+        <h1>你好，我是你的名字</h1>
+        <p>欢迎来到我的个人主页！</p>
+    </div>
+    <div class="card">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/9919?s=200&v=4" alt="头像">
+        <div class="name">你的名字</div>
+        <div class="bio">一名热爱前端开发与设计的个人，喜欢探索新技术与美学的结合。</div>
+        <div class="socials">
+            <a href="https://github.com/" target="_blank" title="GitHub"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.11-.75.41-1.27.74-1.56-2.56-.29-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .98-.31 3.2 1.18a11.1 11.1 0 0 1 2.92-.39c.99 0 1.99.13 2.92.39 2.22-1.49 3.2-1.18 3.2-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.7.42.36.79 1.09.79 2.2 0 1.59-.01 2.87-.01 3.26 0 .31.21.68.8.56C20.71 21.39 24 17.08 24 12c0-6.27-5.23-11.5-12-11.5z"/></svg></a>
+            <a href="https://t.me/" target="_blank" title="Telegram"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M9.993 16.2c-.39 0-.32-.15-.45-.52l-1.13-3.72 8.7-5.16c.38-.23.74-.1.57.33l-1.48 6.97c-.11.5-.41.62-.83.39l-2.3-1.7-1.11 1.07c-.12.12-.23.23-.47.23zm-2.1-4.13l1.56 4.8c.12.37.22.52.61.52.13 0 .19-.05.27-.12l1.56-1.51 2.25 1.66c.41.3.7.15.8-.36l1.48-6.97c.13-.6-.23-.87-.77-.6l-8.7 5.16c-.38.23-.37.56.08.7z"/></svg></a>
+            <a href="https://x.com/" target="_blank" title="X"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M17.53 2.47a2.5 2.5 0 0 1 3.54 3.53l-5.47 5.47 5.47 5.47a2.5 2.5 0 0 1-3.54 3.53l-5.47-5.47-5.47 5.47a2.5 2.5 0 0 1-3.53-3.53l5.47-5.47-5.47-5.47A2.5 2.5 0 0 1 6.59 2.47l5.47 5.47 5.47-5.47z"/></svg></a>
+            <a href="https://facebook.com/" target="_blank" title="Facebook"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.595 0 0 .592 0 1.326v21.348C0 23.408.595 24 1.325 24h11.495v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.797.143v3.24l-1.918.001c-1.504 0-1.797.715-1.797 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116C23.406 24 24 23.408 24 22.674V1.326C24 .592 23.406 0 22.675 0"/></svg></a>
+            <a href="mailto:your@email.com" title="邮箱"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 2v.01L12 13 4 6.01V6h16zM4 20v-9.99l7.99 7.99c.39.39 1.02.39 1.41 0L20 10.01V20H4z"/></svg></a>
+            <a href="#" title="更多"><svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="19.5" cy="12" r="2.5"/><circle cx="4.5" cy="12" r="2.5"/></svg></a>
+            <button class="card-btn" id="webMakerBtn" style="margin-left:1.2em;">
+                <span class="btn-icon">🌐</span>
+                <span class="btn-text">在线制作网页</span>
+                <span class="btn-loader" id="webMakerLoader"></span>
+            </button>
+        </div>
+    </div>
+        <div class="card-btn-wrap">
+            <button class="card-btn" id="gamepanBtn">
+                <span class="btn-icon">🎮</span>
+                <span class="btn-text">游戏资源网盘</span>
+                <span class="btn-loader" id="btnLoader"></span>
+            </button>
+            <button class="card-btn" id="andluaBtn" style="margin-left:1.2em;">
+                <span class="btn-icon">🛠️</span>
+                <span class="btn-text">andlua自制软件</span>
+                <span class="btn-loader" id="andluaLoader"></span>
+            </button>
+            <button class="card-btn" id="mcGuideBtn" style="margin-left:1.2em;">
+                <span class="btn-icon">⛏️</span>
+                <span class="btn-text">我的世界指南</span>
+                <span class="btn-loader" id="mcGuideLoader"></span>
+            </button>
+        </div>
+                <script src="mobile.js"></script>
+                <script>
+                    // 我的世界指南按钮跳转
+                    const mcGuideBtn = document.getElementById('mcGuideBtn');
+                    if(mcGuideBtn){
+                        mcGuideBtn.addEventListener('touchend',function(e){
+                            e.preventDefault();
+                            window.location.href = 'mcguide_mobile.html';
+                        });
+                    }
+                </script>
+        <script>
+            // 游戏资源网盘按钮加载动画
+            const btn = document.getElementById('gamepanBtn');
+            const loader = document.getElementById('btnLoader');
+            if(btn && loader) {
+                btn.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    btn.classList.add('loading');
+                    loader.style.display = 'inline-block';
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        window.location.href = 'gamepan.html';
+                    }, 1200);
+                });
+            }
+            // andlua自制软件按钮加载动画
+            const andluaBtn = document.getElementById('andluaBtn');
+            const andluaLoader = document.getElementById('andluaLoader');
+            if(andluaBtn && andluaLoader) {
+                andluaBtn.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    andluaBtn.classList.add('loading');
+                    andluaLoader.style.display = 'inline-block';
+                    andluaBtn.disabled = true;
+                    setTimeout(() => {
+                        window.location.href = 'andlua_mobile.html';
+                    }, 1200);
+                });
+            }
+            // 在线制作网页按钮加载动画
+            const webMakerBtn = document.getElementById('webMakerBtn');
+            const webMakerLoader = document.getElementById('webMakerLoader');
+            if(webMakerBtn && webMakerLoader) {
+                webMakerBtn.addEventListener('touchend', function(e) {
+                    e.preventDefault();
+                    webMakerBtn.classList.add('loading');
+                    webMakerLoader.style.display = 'inline-block';
+                    webMakerBtn.disabled = true;
+                    setTimeout(() => {
+                        window.location.href = 'webmaker_mobile.html';
+                    }, 1200);
+                });
+            }
+        </script>
+</body>
+</html>

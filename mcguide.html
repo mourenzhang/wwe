@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的世界指南</title>
+  <link rel="stylesheet" href="mcguide.css">
+</head>
+<body>
+  <div class="mcg-container">
+    <h1>我的世界指南</h1>
+    <div class="mcg-tabs">
+      <button id="tab-bedrock" class="mcg-tab active">基岩版</button>
+      <button id="tab-java" class="mcg-tab">Java版</button>
+    </div>
+    <div id="content-bedrock" class="mcg-content active">
+      <h2>基岩版指南</h2>
+      <section>
+        <h3>高版本实用指令（100条+，分类展示）</h3>
+        <h4 style="margin-top:1em;color:#388e3c;">【镜头/Camera 指令】</h4>
+        <ul>
+          <li><code>/camera shake add &lt;强度&gt; &lt;持续时间&gt; &lt;类型&gt;</code> 添加镜头震动（如<code>/camera shake add 5 2 positional</code>）</li>
+          <li><code>/camera shake stop</code> 停止镜头震动</li>
+          <li><code>/camera fade &lt;in|out&gt; &lt;时间&gt; [颜色]</code> 镜头淡入淡出（如<code>/camera fade in 2 black</code>）</li>
+          <li><code>/camera set &lt;player&gt; &lt;模式&gt; [参数]</code> 设置玩家镜头模式（如<code>/camera set @p third_person</code>）</li>
+          <li><code>/camera set @p fixed &lt;x&gt; &lt;y&gt; &lt;z&gt; [yaw] [pitch]</code> 固定镜头到指定坐标</li>
+          <li><code>/camera set @p facingentity &lt;目标&gt; [偏移]</code> 镜头朝向实体</li>
+          <li><code>/camera set @p facingpos &lt;x&gt; &lt;y&gt; &lt;z&gt;</code> 镜头朝向坐标</li>
+          <li><code>/camera set @p inside</code> 镜头切换为第一人称</li>
+          <li><code>/camera set @p third_person</code> 镜头切换为第三人称</li>
+          <li><code>/camera set @p default</code> 恢复默认镜头</li>
+          <li><code>/camera set @p free</code> 自由镜头模式</li>
+          <li><code>/camera set @p followentity &lt;目标&gt; [距离]</code> 镜头跟随实体</li>
+          <li><code>/camera set @p followpos &lt;x&gt; &lt;y&gt; &lt;z&gt; [距离]</code> 镜头跟随坐标</li>
+          <li><code>/camera set @p path &lt;路径名&gt;</code> 镜头沿路径移动</li>
+          <li><code>/camera path addpoint &lt;路径名&gt; &lt;x&gt; &lt;y&gt; &lt;z&gt; [yaw] [pitch] [时间]</code> 路径添加点</li>
+          <li><code>/camera path clear &lt;路径名&gt;</code> 清空路径</li>
+          <li><code>/camera path remove &lt;路径名&gt; &lt;点序号&gt;</code> 移除路径点</li>
+          <li><code>/camera path play &lt;路径名&gt; [循环]</code> 播放路径动画</li>
+          <li><code>/camera path stop</code> 停止路径动画</li>
+        </ul>
+        <ul>
+          <!-- 生存/创造基础 -->
+          <li><code>/gamemode survival</code> 切换生存模式</li>
+          <li><code>/gamemode creative</code> 切换创造模式</li>
+          <li><code>/gamemode adventure</code> 切换冒险模式</li>
+          <li><code>/gamemode spectator</code> 切换旁观模式</li>
+          <li><code>/give @p minecraft:diamond_pickaxe</code> 获得钻石镐</li>
+          <li><code>/give @p minecraft:bread 64</code> 获得面包</li>
+          <li><code>/give @p minecraft:shield</code> 获得盾牌</li>
+          <li><code>/give @p minecraft:bow</code> 获得弓</li>
+          <li><code>/give @p minecraft:arrow 64</code> 获得箭矢</li>
+          <li><code>/give @p minecraft:torch 64</code> 获得火把</li>
+          <li><code>/give @p minecraft:water_bucket</code> 获得水桶</li>
+          <li><code>/give @p minecraft:ender_pearl 16</code> 获得末影珍珠</li>
+          <li><code>/give @p minecraft:totem_of_undying</code> 获得不死图腾</li>
+          <li><code>/give @p minecraft:elytra</code> 获得鞘翅</li>
+          <li><code>/give @p minecraft:netherite_sword</code> 获得下界合金剑</li>
+          <li><code>/give @p minecraft:golden_apple 10</code> 获得金苹果</li>
+          <li><code>/give @p minecraft:trident</code> 获得三叉戟</li>
+          <li><code>/give @p minecraft:beacon</code> 获得信标</li>
+          <li><code>/give @p minecraft:dragon_head</code> 获得龙首</li>
+          <li><code>/give @p minecraft:shulker_box</code> 获得潜影盒</li>
+          <li><code>/give @p minecraft:nether_star</code> 获得下界之星</li>
+          <li><code>/give @p minecraft:command_block</code> 获得命令方块</li>
+          <li><code>/give @p minecraft:barrier</code> 获得屏障方块</li>
+          <li><code>/give @p minecraft:structure_block</code> 获得结构方块</li>
+          <li><code>/give @p minecraft:debug_stick</code> 获得调试棒</li>
+          <li><code>/clear @a</code> 清空所有玩家背包</li>
+          <li><code>/kill @e[type=creeper]</code> 清除所有苦力怕</li>
+          <li><code>/kill @e[type=zombie]</code> 清除所有僵尸</li>
+          <li><code>/kill @e[type=skeleton]</code> 清除所有骷髅</li>
+          <li><code>/kill @e[type=slime]</code> 清除所有史莱姆</li>
+          <li><code>/kill @e[type=spider]</code> 清除所有蜘蛛</li>
+          <li><code>/kill @e[type=witch]</code> 清除所有女巫</li>
+          <li><code>/kill @e[type=ender_dragon]</code> 清除末影龙</li>
+          <li><code>/kill @e[type=wither]</code> 清除凋零</li>
+          <li><code>/kill @e[type=player]</code> 清除所有玩家</li>
+          <li><code>/tp @a 0 100 0</code> 全员传送到高空</li>
+          <li><code>/tp @p ~ ~10 ~</code> 玩家上升10格</li>
+          <li><code>/tp @e[type=item] @p</code> 所有掉落物传送到玩家</li>
+          <li><code>/tp @e[type=arrow] @p</code> 所有箭矢传送到玩家</li>
+          <li><code>/tp @e[type=experience_orb] @p</code> 所有经验球传送到玩家</li>
+          <li><code>/tp @e[type=boat] @p</code> 所有船传送到玩家</li>
+          <li><code>/tp @e[type=minecart] @p</code> 所有矿车传送到玩家</li>
+          <li><code>/tp @e[type=horse] @p</code> 所有马传送到玩家</li>
+          <li><code>/tp @e[type=cat] @p</code> 所有猫传送到玩家</li>
+          <li><code>/tp @e[type=dog] @p</code> 所有狗传送到玩家</li>
+          <li><code>/tp @e[type=parrot] @p</code> 所有鹦鹉传送到玩家</li>
+          <li><code>/tp @e[type=bee] @p</code> 所有蜜蜂传送到玩家</li>
+          <li><code>/tp @e[type=fox] @p</code> 所有狐狸传送到玩家</li>
+          <li><code>/tp @e[type=llama] @p</code> 所有羊驼传送到玩家</li>
+          <li><code>/tp @e[type=ocelot] @p</code> 所有豹猫传送到玩家</li>
+          <li><code>/tp @e[type=wolf] @p</code> 所有狼传送到玩家</li>
+          <li><code>/tp @e[type=bat] @p</code> 所有蝙蝠传送到玩家</li>
+          <li><code>/tp @e[type=chicken] @p</code> 所有鸡传送到玩家</li>
+          <li><code>/tp @e[type=cow] @p</code> 所有牛传送到玩家</li>
+          <li><code>/tp @e[type=pig] @p</code> 所有猪传送到玩家</li>
+          <li><code>/tp @e[type=sheep] @p</code> 所有羊传送到玩家</li>
+          <li><code>/tp @e[type=rabbit] @p</code> 所有兔子传送到玩家</li>
+          <li><code>/tp @e[type=mooshroom] @p</code> 所有蘑菇牛传送到玩家</li>
+          <li><code>/tp @e[type=polar_bear] @p</code> 所有北极熊传送到玩家</li>
+          <li><code>/tp @e[type=iron_golem] @p</code> 所有铁傀儡传送到玩家</li>
+          <li><code>/tp @e[type=snow_golem] @p</code> 所有雪傀儡传送到玩家</li>
+          <li><code>/tp @e[type=villager] @p</code> 所有村民传送到玩家</li>
+          <li><code>/tp @e[type=wandering_trader] @p</code> 所有流浪商人传送到玩家</li>
+          <li><code>/tp @e[type=evoker] @p</code> 所有唤魔者传送到玩家</li>
+          <li><code>/tp @e[type=vindicator] @p</code> 所有卫道士传送到玩家</li>
+          <li><code>/tp @e[type=pillager] @p</code> 所有掠夺者传送到玩家</li>
+          <li><code>/tp @e[type=ravager] @p</code> 所有劫掠兽传送到玩家</li>
+          <li><code>/tp @e[type=illusioner] @p</code> 所有幻术师传送到玩家</li>
+          <li><code>/tp @e[type=witch] @p</code> 所有女巫传送到玩家</li>
+          <li><code>/tp @e[type=blaze] @p</code> 所有烈焰人传送到玩家</li>
+          <li><code>/tp @e[type=ghast] @p</code> 所有恶魂传送到玩家</li>
+          <li><code>/tp @e[type=magma_cube] @p</code> 所有岩浆怪传送到玩家</li>
+          <li><code>/tp @e[type=shulker] @p</code> 所有潜影贝传送到玩家</li>
+          <li><code>/tp @e[type=guardian] @p</code> 所有守卫者传送到玩家</li>
+          <li><code>/tp @e[type=elder_guardian] @p</code> 所有远古守卫者传送到玩家</li>
+          <li><code>/tp @e[type=phantom] @p</code> 所有幻翼传送到玩家</li>
+          <li><code>/tp @e[type=slime] @p</code> 所有史莱姆传送到玩家</li>
+          <li><code>/tp @e[type=hoglin] @p</code> 所有疣猪兽传送到玩家</li>
+          <li><code>/tp @e[type=piglin] @p</code> 所有猪灵传送到玩家</li>
+          <li><code>/tp @e[type=zombified_piglin] @p</code> 所有僵尸猪灵传送到玩家</li>
+          <li><code>/tp @e[type=strider] @p</code> 所有炽足兽传送到玩家</li>
+          <li><code>/tp @e[type=wither_skeleton] @p</code> 所有凋零骷髅传送到玩家</li>
+          <li><code>/tp @e[type=ender_man] @p</code> 所有末影人传送到玩家</li>
+          <li><code>/tp @e[type=warden] @p</code> 所有监守者传送到玩家</li>
+          <li><code>/tp @e[type=allay] @p</code> 所有悦灵传送到玩家</li>
+          <li><code>/tp @e[type=frog] @p</code> 所有青蛙传送到玩家</li>
+          <li><code>/tp @e[type=tadpole] @p</code> 所有蝌蚪传送到玩家</li>
+          <li><code>/tp @e[type=sniffer] @p</code> 所有嗅探兽传送到玩家</li>
+          <!-- 红石/命令方块/自动化 -->
+          <li><code>/setblock ~ ~1 ~ minecraft:redstone_block</code> 设置红石块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:repeater</code> 设置中继器</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:comparator</code> 设置比较器</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:piston</code> 设置活塞</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:sticky_piston</code> 设置粘性活塞</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:observer</code> 设置侦测器</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:dispenser</code> 设置发射器</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:dropper</code> 设置投掷器</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:hopper</code> 设置漏斗</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:note_block</code> 设置音符盒</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:command_block</code> 设置命令方块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:structure_block</code> 设置结构方块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:barrier</code> 设置屏障</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:light</code> 设置光源</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:sculk_sensor</code> 设置幽匿感测体</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:bell</code> 设置钟</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:lectern</code> 设置讲台</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:cartography_table</code> 设置制图台</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:smithing_table</code> 设置锻造台</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:grindstone</code> 设置砂轮</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:loom</code> 设置织布机</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:anvil</code> 设置铁砧</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:enchanting_table</code> 设置附魔台</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:brewing_stand</code> 设置酿造台</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:furnace</code> 设置熔炉</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:blast_furnace</code> 设置高炉</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:smoker</code> 设置烟熏炉</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:campfire</code> 设置营火</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:composter</code> 设置堆肥桶</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:barrel</code> 设置木桶</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:shulker_box</code> 设置潜影盒</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:beacon</code> 设置信标</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:conduit</code> 设置潮涌核心</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:respawn_anchor</code> 设置重生锚</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:lodestone</code> 设置磁石</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:sculk_shrieker</code> 设置幽匿尖啸体</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:sculk_catalyst</code> 设置幽匿催发体</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:sculk</code> 设置幽匿块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:amethyst_block</code> 设置紫水晶块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:calcite</code> 设置方解石</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:tuff</code> 设置凝灰岩</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:deepslate</code> 设置深板岩</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:copper_block</code> 设置铜块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:raw_copper_block</code> 设置粗铜块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:raw_iron_block</code> 设置粗铁块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:raw_gold_block</code> 设置粗金块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:netherite_block</code> 设置下界合金块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:ancient_debris</code> 设置远古残骸</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:crying_obsidian</code> 设置哭泣的黑曜石</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:sculk_vein</code> 设置幽匿脉络</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:powder_snow</code> 设置细雪</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:dripstone_block</code> 设置滴水石块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:pointed_dripstone</code> 设置滴水石锥</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:moss_block</code> 设置苔藓块</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:azalea</code> 设置杜鹃花丛</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:flowering_azalea</code> 设置盛开的杜鹃花丛</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:rooted_dirt</code> 设置缠根泥土</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:small_dripleaf</code> 设置小型垂滴叶</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:big_dripleaf</code> 设置大型垂滴叶</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:spore_blossom</code> 设置孢子花</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:glow_lichen</code> 设置发光地衣</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:sculk_sensor</code> 设置幽匿感测体</li>
+        </ul>
+        <img src="https://img.minecraftxz.com/2022/07/bedrock-cmd.jpg" alt="高版本指令演示" style="max-width:100%;margin:8px 0;">
+      </section>
+      <section>
+        <h3>低版本实用指令（部分示例）</h3>
+        <ul>
+          <li><code>/gamemode 1</code> 创造模式</li>
+          <li><code>/gamemode 0</code> 生存模式</li>
+          <li><code>/gamemode 2</code> 冒险模式</li>
+          <li><code>/gamemode 3</code> 旁观模式</li>
+          <li><code>/tp 玩家1 玩家2</code> 传送玩家</li>
+          <li><code>/give 玩家 minecraft:diamond 64</code> 获得钻石</li>
+          <li><code>/setmaxplayers 10</code> 设置最大玩家数</li>
+          <li><code>/time set 0</code> 设置时间</li>
+          <li><code>/weather rain</code> 下雨</li>
+          <li><code>/effect 玩家 1 60 2</code> 给予加速</li>
+          <li><code>/summon zombie</code> 召唤僵尸</li>
+          <li><code>/xp 100L 玩家</code> 增加经验</li>
+          <li><code>/kill @e[type=creeper]</code> 清除苦力怕</li>
+          <li><code>/say 你好世界</code> 公告</li>
+          <li><code>/kick 玩家</code> 踢出玩家</li>
+          <li><code>/ban 玩家</code> 封禁玩家</li>
+          <li><code>/pardon 玩家</code> 解封玩家</li>
+          <li><code>/whitelist add 玩家</code> 白名单</li>
+          <li><code>/setworldspawn</code> 设置世界出生点</li>
+          <li><code>/spawnpoint 玩家</code> 设置玩家出生点</li>
+          <li><code>/clear 玩家</code> 清空背包</li>
+          <li><code>/enchant 玩家 sharpness 5</code> 附魔</li>
+          <li><code>/effect 玩家 12 60 1</code> 给予水下呼吸</li>
+          <li><code>/effect 玩家 16 60 1</code> 给予夜视</li>
+          <li><code>/effect 玩家 10 60 1</code> 给予回复</li>
+          <li><code>/effect 玩家 11 60 1</code> 给予抗火</li>
+          <li><code>/effect 玩家 3 60 1</code> 给予急迫</li>
+          <li><code>/effect 玩家 5 60 1</code> 给予力量</li>
+          <li><code>/effect 玩家 8 60 1</code> 给予跳跃提升</li>
+          <li><code>/effect 玩家 21 60 1</code> 给予饱和</li>
+        </ul>
+        <img src="https://img.minecraftxz.com/2022/07/bedrock-cmd2.jpg" alt="低版本指令演示" style="max-width:100%;margin:8px 0;">
+      </section>
+      <section>
+        <h3>生存技巧</h3>
+        <ul>
+          <li>优先制作石镐、石剑，快速采集资源</li>
+          <li>夜晚前建造简易庇护所</li>
+          <li>利用火把防止怪物生成</li>
+          <li>合理分配食物，保持饱食度</li>
+        </ul>
+  <img src="https://img1.baidu.com/it/u=1819648572,3701767942&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="生存技巧演示" style="max-width:100%;margin:8px 0;">
+      </section>
+      <section>
+        <h3>PVP技巧</h3>
+        <ul>
+          <li>善用盾牌格挡（如支持）</li>
+          <li>跳劈攻击造成暴击</li>
+          <li>合理利用弓箭/药水</li>
+          <li>保持走位，预判对手动作</li>
+        </ul>
+  <img src="https://img1.baidu.com/it/u=1819648572,3701767942&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="PVP技巧演示" style="max-width:100%;margin:8px 0;">
+      </section>
+      <section>
+        <h3>好看的建筑教程</h3>
+        <ul>
+          <li>现代别墅：玻璃+石英块搭配</li>
+          <li>中式庭院：屋檐、木材、灯笼</li>
+          <li>欧式城堡：石砖、楼梯、塔楼</li>
+        </ul>
+  <img src="https://img.minecraftxz.com/2022/07/bedrock-build.jpg" alt="建筑教程演示" style="max-width:100%;margin:8px 0;">
+      </section>
+    </div>
+    <div id="content-java" class="mcg-content">
+      <h2>Java版指南</h2>
+      <section>
+        <h3>高版本实用指令（部分示例）</h3>
+        <ul>
+          <li><code>/locate biome minecraft:cherry_grove</code> 查找樱花林等新生物群系</li>
+          <li><code>/give @p minecraft:netherite_sword{Enchantments:[{id:\"minecraft:sharpness\",lvl:5}]}</code> 附魔武器</li>
+          <li><code>/attribute @p minecraft:generic.attack_speed base set 10</code> 修改攻击速度</li>
+          <li><code>/fill ~ ~ ~ ~10 ~10 ~10 stone</code> 区域填充方块</li>
+          <li><code>/clone ~ ~ ~ ~10 ~10 ~10 ~20 ~20 ~20</code> 区域复制</li>
+          <li><code>/setblock ~ ~1 ~ minecraft:diamond_block</code> 设置方块</li>
+          <li><code>/execute as @a at @s run tp @s 0 100 0</code> 批量传送玩家</li>
+          <li><code>/effect give @p speed 60 2</code> 给予速度效果</li>
+          <li><code>/summon lightning_bolt ~ ~ ~</code> 召唤闪电</li>
+          <li><code>/weather clear</code> 改变天气</li>
+          <li><code>/time set day</code> 设置白天</li>
+          <li><code>/gamerule keepInventory true</code> 死亡不掉落</li>
+          <li><code>/xp add @p 100 levels</code> 增加经验</li>
+          <li><code>/title @a title {\"text\":\"欢迎\"}</code> 屏幕大字</li>
+          <li><code>/playsound minecraft:entity.ender_dragon.growl master @a</code> 播放音效</li>
+          <li><code>/scoreboard objectives add Kills minecraft.custom:minecraft.player_kills</code> 计分板</li>
+          <li><code>/team add red</code> 创建队伍</li>
+          <li><code>/team join red 玩家名</code> 加入队伍</li>
+          <li><code>/clear @a</code> 清空背包</li>
+          <li><code>/ban 玩家名</code> 封禁玩家</li>
+          <li><code>/pardon 玩家名</code> 解封玩家</li>
+          <li><code>/whitelist add 玩家名</code> 白名单</li>
+          <li><code>/setworldspawn ~ ~ ~</code> 设置世界出生点</li>
+          <li><code>/spawnpoint 玩家名 ~ ~ ~</code> 设置玩家出生点</li>
+          <li><code>/msg 玩家名 私聊内容</code> 私聊</li>
+          <li><code>/say 公告内容</code> 公告</li>
+          <li><code>/kick 玩家名</code> 踢出玩家</li>
+          <li><code>/tp @a 0 100 0</code> 全员传送</li>
+          <li><code>/replaceitem entity @p slot.armor.head diamond_helmet</code> 头盔装备</li>
+          <li><code>/enchant @p sharpness 5</code> 附魔</li>
+          <li><code>/data get entity @p Health</code> 查询血量</li>
+          <li><code>/locate structure stronghold</code> 定位要塞</li>
+          <li><code>/forceload add ~ ~</code> 强制加载区块</li>
+          <li><code>/function test:hello</code> 执行函数</li>
+          <li><code>/attribute @p minecraft:generic.max_health base set 40</code> 增加最大生命值</li>
+          <li><code>/give @p minecraft:elytra</code> 获取鞘翅</li>
+          <li><code>/give @p minecraft:totem_of_undying</code> 获取不死图腾</li>
+          <li><code>/effect clear @a</code> 清除所有效果</li>
+          <li><code>/setblock ~ ~-1 ~ minecraft:bedrock</code> 设置基岩</li>
+          <li><code>/tp @p ~ ~10 ~</code> 垂直传送</li>
+          <li><code>/weather thunder</code> 雷暴天气</li>
+          <li><code>/give @a minecraft:apple 64</code> 全员发苹果</li>
+          <li><code>/scoreboard players add @a Kills 1</code> 增加击杀数</li>
+          <li><code>/effect give @a resistance 9999 255 true</code> 全员无敌</li>
+          <li><code>/setblock ~ ~ ~ minecraft:command_block</code> 给命令方块</li>
+          <li><code>/tp @e[type=item] @p</code> 物品传送到玩家</li>
+          <li><code>/effect give @p night_vision 9999 1 true</code> 夜视</li>
+          <li><code>/effect give @p regeneration 9999 1 true</code> 回复</li>
+          <li><code>/effect give @p fire_resistance 9999 1 true</code> 防火</li>
+          <li><code>/effect give @p haste 9999 1 true</code> 急迫</li>
+          <li><code>/effect give @p strength 9999 1 true</code> 力量</li>
+          <li><code>/effect give @p jump_boost 9999 1 true</code> 跳跃提升</li>
+        </ul>
+        <img src="https://img.minecraftxz.com/2022/07/java-cmd.jpg" alt="高版本指令演示" style="max-width:100%;margin:8px 0;">
+      </section>
+      <section>
+        <h3>低版本实用指令（部分示例）</h3>
+        <ul>
+          <li><code>/gamemode creative</code> 创造模式</li>
+          <li><code>/gamemode survival</code> 生存模式</li>
+          <li><code>/gamemode adventure</code> 冒险模式</li>
+          <li><code>/gamemode spectator</code> 旁观模式</li>
+          <li><code>/tp 玩家1 玩家2</code> 传送玩家</li>
+          <li><code>/give 玩家 minecraft:diamond 64</code> 获得钻石</li>
+          <li><code>/setmaxplayers 10</code> 设置最大玩家数</li>
+          <li><code>/time set 0</code> 设置时间</li>
+          <li><code>/weather rain</code> 下雨</li>
+          <li><code>/effect 玩家 1 60 2</code> 给予加速</li>
+          <li><code>/summon zombie</code> 召唤僵尸</li>
+          <li><code>/xp 100L 玩家</code> 增加经验</li>
+          <li><code>/kill @e[type=creeper]</code> 清除苦力怕</li>
+          <li><code>/say 你好世界</code> 公告</li>
+          <li><code>/kick 玩家</code> 踢出玩家</li>
+          <li><code>/ban 玩家</code> 封禁玩家</li>
+          <li><code>/pardon 玩家</code> 解封玩家</li>
+          <li><code>/whitelist add 玩家</code> 白名单</li>
+          <li><code>/setworldspawn</code> 设置世界出生点</li>
+          <li><code>/spawnpoint 玩家</code> 设置玩家出生点</li>
+          <li><code>/clear 玩家</code> 清空背包</li>
+          <li><code>/enchant 玩家 sharpness 5</code> 附魔</li>
+          <li><code>/effect 玩家 12 60 1</code> 给予水下呼吸</li>
+          <li><code>/effect 玩家 16 60 1</code> 给予夜视</li>
+          <li><code>/effect 玩家 10 60 1</code> 给予回复</li>
+          <li><code>/effect 玩家 11 60 1</code> 给予抗火</li>
+          <li><code>/effect 玩家 3 60 1</code> 给予急迫</li>
+          <li><code>/effect 玩家 5 60 1</code> 给予力量</li>
+          <li><code>/effect 玩家 8 60 1</code> 给予跳跃提升</li>
+          <li><code>/effect 玩家 21 60 1</code> 给予饱和</li>
+        </ul>
+        <img src="https://img.minecraftxz.com/2022/07/java-cmd2.jpg" alt="低版本指令演示" style="max-width:100%;margin:8px 0;">
+      </section>
+      <section>
+        <h3>生存技巧</h3>
+        <ul>
+          <li>优先制作石镐、盾牌，快速采集资源</li>
+          <li>夜晚前建造庇护所，利用床跳过夜晚</li>
+          <li>合理利用盾牌防御骷髅、苦力怕</li>
+          <li>探索村庄获取资源</li>
+        </ul>
+  <img src="https://img1.baidu.com/it/u=1819648572,3701767942&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="生存技巧演示" style="max-width:100%;margin:8px 0;">
+      </section>
+      <section>
+        <h3>PVP技巧</h3>
+        <ul>
+          <li>连击技巧：W+左键重置攻击冷却</li>
+          <li>盾反弓箭、斧头破盾</li>
+          <li>精准走位与跳劈暴击</li>
+          <li>合理利用药水、陷阱</li>
+        </ul>
+  <img src="https://img1.baidu.com/it/u=1819648572,3701767942&fm=253&fmt=auto&app=138&f=JPEG?w=800&h=500" alt="PVP技巧演示" style="max-width:100%;margin:8px 0;">
+      </section>
+      <section>
+        <h3>好看的建筑教程</h3>
+        <ul>
+          <li>欧式城堡：石砖、楼梯、塔楼</li>
+          <li>现代别墅：玻璃+石英块搭配</li>
+          <li>中式园林：屋檐、木材、假山</li>
+        </ul>
+  <img src="https://img.minecraftxz.com/2022/07/java-build.jpg" alt="建筑教程演示" style="max-width:100%;margin:8px 0;">
+      </section>
+    </div>
+  </div>
+  <script src="mcguide.js"></script>
+</body>
+</html>

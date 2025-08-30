@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>我的世界指南</title>
+  <link rel="stylesheet" href="mcguide.css">
+</head>
+<body>
+  <div class="mcg-container">
+    <h1>我的世界指南</h1>
+    <div class="mcg-tabs">
+      <button id="tab-bedrock" class="mcg-tab active">基岩版</button>
+      <button id="tab-java" class="mcg-tab">Java版</button>
+    </div>
+    <div id="content-bedrock" class="mcg-content active"></div>
+    <div id="content-java" class="mcg-content"></div>
+  </div>
+  <script src="mcguide.js"></script>
+  <script>
+    // 移动端自动同步PC端内容
+    fetch('mcguide.html').then(r=>r.text()).then(html=>{
+      const dom = document.createElement('div');
+      dom.innerHTML = html;
+      document.getElementById('content-bedrock').innerHTML = dom.querySelector('#content-bedrock').innerHTML;
+      document.getElementById('content-java').innerHTML = dom.querySelector('#content-java').innerHTML;
+    });
+  </script>
+</body>
+</html>

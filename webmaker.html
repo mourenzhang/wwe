@@ -1,0 +1,87 @@
+  <script>
+    // 基础防源码措施，防右键、F12、Ctrl+U等
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', function(e) {
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'i') ||
+        (e.ctrlKey && e.key.toLowerCase() === 'u') ||
+        (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'j')
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      }
+    });
+    // 移动端长按弹窗拦截
+    document.addEventListener('touchstart', function(e) {
+      if(e.touches.length > 1) e.preventDefault();
+    }, {passive:false});
+    document.addEventListener('touchend', function(e) {
+      if(e.touches.length > 1) e.preventDefault();
+    }, {passive:false});
+    let lastTouch = 0;
+    document.addEventListener('touchstart', function(e) {
+      let now = Date.now();
+      if(now - lastTouch <= 500) e.preventDefault();
+      lastTouch = now;
+    }, {passive:false});
+  </script>
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线制作网页</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wm-header { text-align:center; margin:2em 0 1em 0; }
+    .wm-header h1 { color:#ff6f91; font-size:2em; font-weight:bold; letter-spacing:1px; }
+    .wm-editor { width:96vw; max-width:600px; margin:0 auto; background:#fff; border-radius:1.5em; box-shadow:0 4px 24px #eee; padding:2em 1.2em; }
+    .wm-editor textarea { width:100%; min-height:260px; border-radius:1em; border:2px solid #fbc2eb; font-size:1.1em; font-family:monospace; padding:1em; margin-bottom:1em; resize:vertical; background:#f9f9f9; color:#222; font-weight:bold; }
+    .wm-btns { display:flex; gap:1em; justify-content:center; margin-bottom:1em; }
+    .wm-btn { background:linear-gradient(90deg,#ff6f91,#fbc2eb); color:#fff; border:none; border-radius:1em; padding:0.5em 1.5em; font-size:1.1em; font-weight:bold; cursor:pointer; box-shadow:0 2px 8px #eee; transition:background 0.3s; }
+    .wm-btn:active { background:linear-gradient(90deg,#fbc2eb,#ff6f91); }
+    .wm-preview { width:100%; min-height:320px; border:2px solid #fbc2eb; border-radius:1em; background:#fff; margin-top:1em; }
+    @media (max-width:700px){ .wm-editor{padding:1em 0.3em;} .wm-header h1{font-size:1.2em;} }
+  </style>
+</head>
+<body>
+  <div class="wm-header">
+    <h1>🌐 在线制作网页</h1>
+    <div style="color:#888;font-size:1.1em;">可在线编写HTML代码并实时预览</div>
+  </div>
+  <div class="wm-editor">
+   <textarea id="wmCode" spellcheck="false"><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html></textarea>
+    <div class="wm-btns">
+      <button class="wm-btn" id="wmRun">运行</button>
+      <button class="wm-btn" id="wmReset">重置</button>
+    </div>
+     <iframe class="wm-preview" id="wmPreview"></iframe>
+   </div>
+  <script>
+    // 实时运行和重置功能
+    const codeEl = document.getElementById('wmCode');
+    const preview = document.getElementById('wmPreview');
+    const runBtn = document.getElementById('wmRun');
+    const resetBtn = document.getElementById('wmReset');
+    const defaultCode = codeEl.value;
+    function runCode() {
+      preview.srcdoc = codeEl.value;
+    }
+    runBtn.onclick = runCode;
+    resetBtn.onclick = function(){ codeEl.value = defaultCode; runCode(); };
+    codeEl.addEventListener('input',()=>{ runCode(); });
+    runCode();
+  </script>
+</body></html>
