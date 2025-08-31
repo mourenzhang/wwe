@@ -36,26 +36,24 @@
   </style>
 </head>
 <body>
-  <div class="loader-center" id="loaderPage">
-    <div class="big-loader"></div>
-    <div class="loader-text">正在加载资源，请稍候...</div>
+  <button class="back-btn" onclick="goHome()" title="返回主页">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M15.5 19l-7-7 7-7" stroke="#ff6f91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span style="font-size:1.1em;color:#ff6f91;font-weight:bold;vertical-align:middle;margin-left:0.2em;">返回</span>
+  </button>
+  <div class="header">
+    <h1>🎮 游戏资源网盘</h1>
+    <p>这里可以放你的网盘资源介绍、下载链接等内容。</p>
   </div>
-  <div id="mainContent" style="display:none;">
-    <div class="header">
-      <h1>🎮 游戏资源网盘</h1>
-      <p>这里可以放你的网盘资源介绍、下载链接等内容。</p>
-    </div>
-    <div class="card">
-      <div class="name">资源列表</div>
-      <div class="bio">此处可自定义你的游戏资源内容、网盘链接等。</div>
-    </div>
+  <div class="card">
+    <div class="name">资源列表</div>
+    <div class="bio">此处可自定义你的游戏资源内容、网盘链接等。</div>
   </div>
   <script>
-    // 模拟加载动画2秒后显示内容
-    setTimeout(function() {
-      document.getElementById('loaderPage').style.display = 'none';
-      document.getElementById('mainContent').style.display = 'block';
-    }, 2000);
+  // 返回主页
+    // 返回主页
+    function goHome() {
+      window.location.href = 'index.html';
+    }
   </script>
 </body>
 </html>
